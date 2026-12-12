@@ -26,7 +26,7 @@ All ten photo slots are visible on desktop and mobile. The gallery expands to a 
 ## Extra birthday experiences
 - Our Story timeline, ten tap-to-reveal reasons, and a swipeable memory book use the existing photos.
 - Secret Gift opens a final birthday note.
-- Harry's Voice Message uses the browser microphone to record and replay a message during the current page session. Microphone access requires HTTPS and user permission.
+- Harry's Voice Message plays your own pre-recorded `audio/harry-voice.mp3` file. Voice and background music pause each other so they never overlap. Both stop when the page is hidden, loses focus, or is left; audio does not auto-resume when returning.
 - Letter transitions are serialized: rapid taps are temporarily locked while a letter opens, closes, or changes.
 
 All original image and audio files are retained. Replace the generic story/reason text in `index.html` if you want to add more personal memories.

@@ -165,44 +165,79 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// ========== ENVELOPE + LETTERS ==========
+// ========== ENVELOPE + LETTERS (serialized transitions) ==========
 let envelopeOpened = false;
 let currentLetter = null;
-let letterSwitchTimer = null;
+let letterBusy = false;
+let letterTimer = null;
+const letterCloseButton = document.getElementById('letterClose');
+const letterTabs = [...document.querySelectorAll('.letter-tab')];
 
 envelope.addEventListener('click', () => {
-  if (envelopeOpened) return;
+  if (envelopeOpened || letterBusy) return;
   envelopeOpened = true;
   envelope.classList.add('open');
-  setTimeout(() => {
+  letterBusy = true;
+  letterTimer = setTimeout(() => {
     envelopeWrapper.style.display = 'none';
     letterOptions.hidden = false;
     letterCard.hidden = false;
-    showLetter(1, false);
+    renderLetter(1);
   }, 650);
 });
 
-function showLetter(num, animateClose = true) {
-  clearTimeout(letterSwitchTimer);
-  const openNext = () => {
-    currentLetter = String(num);
-    letterContent.innerHTML = LETTERS[num] || LETTERS[1];
-    letterCard.hidden = false;
-    letterCard.classList.remove('letter-closing');
-    letterCard.classList.add('letter-opening');
-    document.querySelectorAll('.letter-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.letter == num));
-    setTimeout(() => letterCard.classList.remove('letter-opening'), 420);
-  };
-  if (animateClose && !letterCard.hidden && currentLetter && currentLetter !== String(num)) {
-    letterCard.classList.add('letter-closing');
-    letterSwitchTimer = setTimeout(openNext, 260);
-  } else openNext();
+function renderLetter(num) {
+  currentLetter = String(num);
+  letterContent.innerHTML = LETTERS[num] || LETTERS[1];
+  letterCard.hidden = false;
+  letterCard.classList.remove('letter-closing', 'letter-opening');
+  void letterCard.offsetWidth;
+  letterCard.classList.add('letter-opening');
+  letterTabs.forEach(tab => {
+    const active = tab.dataset.letter === String(num);
+    tab.classList.toggle('active', active);
+    tab.disabled = active || letterBusy;
+  });
+  letterCloseButton.disabled = letterBusy;
+  letterTimer = setTimeout(() => {
+    letterCard.classList.remove('letter-opening');
+    letterBusy = false;
+    letterTabs.forEach(tab => tab.disabled = tab.dataset.letter === currentLetter);
+    letterCloseButton.disabled = false;
+  }, 430);
 }
 
-document.querySelectorAll('.letter-tab').forEach(tab => tab.addEventListener('click', () => showLetter(tab.dataset.letter)));
-document.getElementById('letterClose').addEventListener('click', () => {
+function switchLetter(num) {
+  if (letterBusy || String(num) === currentLetter || !LETTERS[num]) return;
+  letterBusy = true;
+  letterTabs.forEach(tab => tab.disabled = true);
+  letterCloseButton.disabled = true;
+  letterCard.classList.remove('letter-opening');
   letterCard.classList.add('letter-closing');
-  setTimeout(() => { letterCard.hidden = true; letterCard.classList.remove('letter-closing'); }, 260);
+  clearTimeout(letterTimer);
+  letterTimer = setTimeout(() => {
+    letterCard.hidden = true;
+    letterCard.classList.remove('letter-closing');
+    renderLetter(num);
+  }, 250);
+}
+
+letterTabs.forEach(tab => tab.addEventListener('click', () => switchLetter(tab.dataset.letter)));
+letterCloseButton.addEventListener('click', () => {
+  if (letterBusy || letterCard.hidden) return;
+  letterBusy = true;
+  letterTabs.forEach(tab => tab.disabled = true);
+  letterCloseButton.disabled = true;
+  letterCard.classList.remove('letter-opening');
+  letterCard.classList.add('letter-closing');
+  clearTimeout(letterTimer);
+  letterTimer = setTimeout(() => {
+    letterCard.hidden = true;
+    letterCard.classList.remove('letter-closing');
+    letterBusy = false;
+    letterTabs.forEach(tab => tab.disabled = false);
+    letterCloseButton.disabled = false;
+  }, 260);
 });
 
 // ========== PHOTO FRAME LIGHTBOX ==========
@@ -229,6 +264,7 @@ document.getElementById('photoLightboxClose').addEventListener('click',closePhot
 document.getElementById('photoPrev').addEventListener('click',()=>showPhoto(activePhoto-1));
 document.getElementById('photoNext').addEventListener('click',()=>showPhoto(activePhoto+1));
 photoLightbox.addEventListener('click',e=>{if(e.target===photoLightbox)closePhoto();});
+let photoTouchX=0; photoLightbox.addEventListener('touchstart',e=>{photoTouchX=e.changedTouches[0].clientX;},{passive:true}); photoLightbox.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-photoTouchX;if(Math.abs(dx)>55)showPhoto(activePhoto+(dx<0?1:-1));},{passive:true});
 document.addEventListener('keydown',e=>{if(!photoLightbox.classList.contains('show'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowRight')showPhoto(activePhoto+1);if(e.key==='ArrowLeft')showPhoto(activePhoto-1);});
 
 // ========== WISH BUTTON ==========
@@ -257,6 +293,76 @@ document.getElementById('wishBtn').addEventListener('click', () => {
     setTimeout(() => heart.remove(), 2300);
   }
 });
+
+// ========== FIVE BIRTHDAY FEATURES ==========
+// 1. Our Story is a CSS timeline (content lives in index.html).
+
+// 2. Tap-to-reveal reasons.
+document.querySelectorAll('.reason-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const wasOpen = card.classList.contains('revealed');
+    document.querySelectorAll('.reason-card').forEach(item => {
+      item.classList.remove('revealed');
+      item.querySelector('small').textContent = 'Tap to reveal';
+    });
+    const output = document.getElementById('reasonReveal');
+    if (wasOpen) { output.textContent = 'Every reason is yours, Bubu. ♡'; return; }
+    card.classList.add('revealed');
+    card.querySelector('small').textContent = card.dataset.reason;
+    output.textContent = card.dataset.reason;
+  });
+});
+
+// 3. Memory book: uses the same ten original gallery photos.
+const memoryImages = photoCards.map(card => ({
+  src: card.querySelector('img').getAttribute('src'),
+  caption: card.querySelector('figcaption')?.textContent.trim() || 'A memory with Bubu ♡'
+}));
+let memoryIndex = 0;
+const memoryImage = document.getElementById('memoryImage');
+const memoryCaption = document.getElementById('memoryCaption');
+const memoryCount = document.getElementById('memoryCount');
+function showMemory(index) {
+  memoryIndex = (index + memoryImages.length) % memoryImages.length;
+  const item = memoryImages[memoryIndex];
+  memoryImage.src = item.src;
+  memoryCaption.textContent = item.caption;
+  memoryCount.textContent = `${String(memoryIndex + 1).padStart(2,'0')} / ${String(memoryImages.length).padStart(2,'0')}`;
+  const page = document.getElementById('memoryPage');
+  page.classList.remove('page-turn'); void page.offsetWidth; page.classList.add('page-turn');
+}
+document.getElementById('memoryPrev').addEventListener('click', () => showMemory(memoryIndex - 1));
+document.getElementById('memoryNext').addEventListener('click', () => showMemory(memoryIndex + 1));
+let memoryTouchX = 0;
+document.getElementById('memoryPage').addEventListener('touchstart', e => { memoryTouchX = e.changedTouches[0].clientX; }, {passive:true});
+document.getElementById('memoryPage').addEventListener('touchend', e => { const dx=e.changedTouches[0].clientX-memoryTouchX; if(Math.abs(dx)>40) showMemory(memoryIndex+(dx<0?1:-1)); }, {passive:true});
+
+// 4. Secret gift reveal.
+document.getElementById('giftBox').addEventListener('click', event => {
+  const box = event.currentTarget;
+  if (box.classList.contains('opened')) return;
+  box.classList.add('opened');
+  window.setTimeout(() => { document.getElementById('giftMessage').hidden = false; }, 420);
+});
+
+// 5. Harry's pre-recorded birthday voice note. Add audio/harry-voice.mp3.
+(() => {
+  const playBtn = document.getElementById('voicePlay');
+  const status = document.getElementById('voiceStatus');
+  const playback = document.getElementById('voicePlayback');
+  playBtn.addEventListener('click', async () => {
+    if (!playback.paused) { playback.pause(); playBtn.textContent = 'Play Harry’s message ♫'; return; }
+    try {
+      await playback.play();
+      playBtn.textContent = 'Pause message Ⅱ';
+      status.textContent = 'A little message from Harry, just for you. ♡';
+    } catch (error) {
+      status.textContent = 'Voice note not added yet. Upload your recording as audio/harry-voice.mp3.';
+    }
+  });
+  playback.addEventListener('ended', () => { playBtn.textContent = 'Play Harry’s message ♫'; });
+  playback.addEventListener('error', () => { status.textContent = 'Add your recorded voice file as audio/harry-voice.mp3 to enable this message.'; });
+})();
 
 // ========== REVEAL ON SCROLL ==========
 const observer = new IntersectionObserver(

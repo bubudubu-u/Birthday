@@ -167,32 +167,69 @@ setInterval(updateCountdown, 1000);
 
 // ========== ENVELOPE + LETTERS ==========
 let envelopeOpened = false;
+let currentLetter = null;
+let letterSwitchTimer = null;
 
 envelope.addEventListener('click', () => {
   if (envelopeOpened) return;
   envelopeOpened = true;
   envelope.classList.add('open');
-
   setTimeout(() => {
     envelopeWrapper.style.display = 'none';
     letterOptions.hidden = false;
     letterCard.hidden = false;
-    showLetter(1);
+    showLetter(1, false);
   }, 650);
 });
 
-function showLetter(num) {
-  letterContent.innerHTML = LETTERS[num] || LETTERS[1];
-  document.querySelectorAll('.letter-tab').forEach(tab => {
-    tab.classList.toggle('active', tab.dataset.letter == num);
-  });
+function showLetter(num, animateClose = true) {
+  clearTimeout(letterSwitchTimer);
+  const openNext = () => {
+    currentLetter = String(num);
+    letterContent.innerHTML = LETTERS[num] || LETTERS[1];
+    letterCard.hidden = false;
+    letterCard.classList.remove('letter-closing');
+    letterCard.classList.add('letter-opening');
+    document.querySelectorAll('.letter-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.letter == num));
+    setTimeout(() => letterCard.classList.remove('letter-opening'), 420);
+  };
+  if (animateClose && !letterCard.hidden && currentLetter && currentLetter !== String(num)) {
+    letterCard.classList.add('letter-closing');
+    letterSwitchTimer = setTimeout(openNext, 260);
+  } else openNext();
 }
 
-document.querySelectorAll('.letter-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    showLetter(tab.dataset.letter);
-  });
+document.querySelectorAll('.letter-tab').forEach(tab => tab.addEventListener('click', () => showLetter(tab.dataset.letter)));
+document.getElementById('letterClose').addEventListener('click', () => {
+  letterCard.classList.add('letter-closing');
+  setTimeout(() => { letterCard.hidden = true; letterCard.classList.remove('letter-closing'); }, 260);
 });
+
+// ========== PHOTO FRAME LIGHTBOX ==========
+const photoCards = [...document.querySelectorAll('.photo-card')];
+const photoLightbox = document.getElementById('photoLightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCaption = document.getElementById('lightboxCaption');
+let activePhoto = 0;
+function showPhoto(index) {
+  activePhoto = (index + photoCards.length) % photoCards.length;
+  const card = photoCards[activePhoto];
+  const img = card.querySelector('img');
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt;
+  lightboxCaption.textContent = card.querySelector('figcaption')?.textContent || 'A memory with Bubu ♡';
+}
+function closePhoto() { photoLightbox.classList.remove('show'); photoLightbox.setAttribute('aria-hidden','true'); document.body.classList.remove('lightbox-open'); }
+photoCards.forEach((card,index) => {
+  card.tabIndex = 0; card.setAttribute('role','button'); card.setAttribute('aria-label','Open photo');
+  const open = () => { showPhoto(index); photoLightbox.classList.add('show'); photoLightbox.setAttribute('aria-hidden','false'); document.body.classList.add('lightbox-open'); };
+  card.addEventListener('click',open); card.addEventListener('keydown',e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} });
+});
+document.getElementById('photoLightboxClose').addEventListener('click',closePhoto);
+document.getElementById('photoPrev').addEventListener('click',()=>showPhoto(activePhoto-1));
+document.getElementById('photoNext').addEventListener('click',()=>showPhoto(activePhoto+1));
+photoLightbox.addEventListener('click',e=>{if(e.target===photoLightbox)closePhoto();});
+document.addEventListener('keydown',e=>{if(!photoLightbox.classList.contains('show'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowRight')showPhoto(activePhoto+1);if(e.key==='ArrowLeft')showPhoto(activePhoto-1);});
 
 // ========== WISH BUTTON ==========
 document.getElementById('wishBtn').addEventListener('click', () => {

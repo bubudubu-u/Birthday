@@ -14,3 +14,4 @@ The provided LoveArea URL is a birthday template collection, not one specific pr
 
 ## Deploy on Vercel
 Import this GitHub repository into Vercel. Select **Other** as framework preset, leave build command blank, and use `.` as output directory. No build step is required.
+harry

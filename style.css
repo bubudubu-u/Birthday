@@ -899,3 +899,13 @@ body.lightbox-open{overflow:hidden;}
 @keyframes pageTurn{0%{opacity:.45;transform:perspective(800px) rotateY(-12deg) scale(.97)}100%{opacity:1;transform:perspective(800px) rotateY(0) scale(1)}}
 @media(max-width:700px){.story-timeline{grid-template-columns:1fr;gap:14px;margin-top:30px;}.story-stop{min-height:0;padding:22px 20px 22px 58px;}.reasons-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.reason-card{min-height:118px;}.story-section,.reasons-section,.memory-section,.gift-section,.voice-section{padding:72px 17px;}.memory-page{width:calc(100vw - 120px);padding:9px 9px 13px;}.memory-page img{height:clamp(210px,62vw,340px);}.memory-arrow{width:36px;height:36px;flex-basis:36px;font-size:27px;}.gift-message{padding:22px 18px;}}
 @media(prefers-reduced-motion:reduce){.page-turn,.gift-message{animation:none!important;}}
+
+/* fixes: phone width, hidden elements, envelope text */
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+.ambient-two{right:0}
+.envelope-front-text{margin-top:0;transform:translateY(8px)}
+.envelope-seal{transform:translateY(-6px)}
+.envelope-body{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px}
+.photo-card.photo-large{grid-column:span 2;grid-row:span 2}
+.photo-large img{object-position:72% 50%}

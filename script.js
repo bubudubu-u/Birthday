@@ -88,8 +88,6 @@ window.addEventListener('load', () => {
 // ========== MUSIC ==========
 async function tryPlayMusic() {
   if (!music.paused) return;
-  const voicePlayback = document.getElementById('voicePlayback');
-  if (voicePlayback && !voicePlayback.paused) voicePlayback.pause();
   try {
     await music.play();
     musicStarted = true;
@@ -116,8 +114,6 @@ function updateSoundUI(playing) {
 
 async function toggleMusic() {
   if (music.paused) {
-    const voicePlayback = document.getElementById('voicePlayback');
-    if (voicePlayback) voicePlayback.pause();
     try {
       await music.play();
       musicStarted = true;
@@ -133,30 +129,13 @@ async function toggleMusic() {
 
 soundToggle.addEventListener('click', toggleMusic);
 
-// Keep music and voice mutually exclusive, even if playback is started elsewhere.
-const voiceAudio = document.getElementById('voicePlayback');
-music.addEventListener('play', () => {
-  if (voiceAudio && !voiceAudio.paused) voiceAudio.pause();
-  updateSoundUI(true);
-});
-if (voiceAudio) {
-  voiceAudio.addEventListener('play', () => {
-    if (!music.paused) music.pause();
-    updateSoundUI(false);
-  });
-}
-
-// Stop both audio tracks when the page is backgrounded, hidden, or being left.
-function stopAllAudio() {
-  music.pause();
-  if (voiceAudio) voiceAudio.pause();
-  updateSoundUI(false);
-}
+// Pause when tab is hidden / user leaves
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) stopAllAudio();
+  if (document.hidden && !music.paused) {
+    music.pause();
+    updateSoundUI(false);
+  }
 });
-window.addEventListener('pagehide', stopAllAudio);
-window.addEventListener('blur', stopAllAudio);
 
 // ========== BEGIN BUTTON ==========
 document.getElementById('beginBtn').addEventListener('click', () => {
@@ -371,30 +350,18 @@ document.getElementById('giftBox').addEventListener('click', event => {
   const playBtn = document.getElementById('voicePlay');
   const status = document.getElementById('voiceStatus');
   const playback = document.getElementById('voicePlayback');
-  const defaultLabel = 'Play Harry’s message ♫';
   playBtn.addEventListener('click', async () => {
-    if (!playback.paused) { playback.pause(); return; }
-    // Pause music first; voice and background music must never overlap.
-    music.pause();
-    updateSoundUI(false);
+    if (!playback.paused) { playback.pause(); playBtn.textContent = 'Play Harry’s message ♫'; return; }
     try {
       await playback.play();
       playBtn.textContent = 'Pause message Ⅱ';
       status.textContent = 'A little message from Harry, just for you. ♡';
     } catch (error) {
-      playBtn.textContent = defaultLabel;
       status.textContent = 'Voice note not added yet. Upload your recording as audio/harry-voice.mp3.';
     }
   });
-  playback.addEventListener('pause', () => { playBtn.textContent = defaultLabel; });
-  playback.addEventListener('ended', () => {
-    playBtn.textContent = defaultLabel;
-    status.textContent = 'That was my little message for you, Bubu. ♡';
-  });
-  playback.addEventListener('error', () => {
-    playBtn.textContent = defaultLabel;
-    status.textContent = 'Add your recorded voice file as audio/harry-voice.mp3 to enable this message.';
-  });
+  playback.addEventListener('ended', () => { playBtn.textContent = 'Play Harry’s message ♫'; });
+  playback.addEventListener('error', () => { status.textContent = 'Add your recorded voice file as audio/harry-voice.mp3 to enable this message.'; });
 })();
 
 // ========== REVEAL ON SCROLL ==========

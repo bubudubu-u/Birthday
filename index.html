@@ -232,6 +232,72 @@
       <p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
     </section>
 
+
+    <!-- Our story timeline -->
+    <section class="story-section reveal" id="ourStory">
+      <p class="section-kicker">FROM THE FIRST HELLO TO FOREVER</p>
+      <h2>Our little <em>story</em></h2>
+      <p class="section-sub">Some moments become memories. Some memories become our favourite story.</p>
+      <div class="story-timeline">
+        <article class="story-stop"><span class="story-dot">♡</span><small>CHAPTER 01</small><h3>The beginning</h3><p>One hello that slowly became a very special part of my life.</p></article>
+        <article class="story-stop"><span class="story-dot">✦</span><small>CHAPTER 02</small><h3>Little things</h3><p>The talks, the laughs, the silly moments — all the things I never want to forget.</p></article>
+        <article class="story-stop"><span class="story-dot">❀</span><small>CHAPTER 03</small><h3>My favourite person</h3><p>Every day gives me another reason to feel lucky that you're in my world.</p></article>
+        <article class="story-stop"><span class="story-dot">∞</span><small>CHAPTER 04</small><h3>Still choosing you</h3><p>This is not the end of our story. It's just another beautiful page.</p></article>
+      </div>
+    </section>
+
+    <!-- Ten reasons -->
+    <section class="reasons-section reveal" id="reasons">
+      <p class="section-kicker">A LITTLE LIST FROM MY HEART</p>
+      <h2>10 reasons I <em>love you</em></h2>
+      <p class="section-sub">Tap each little heart to open a reason.</p>
+      <div class="reasons-grid">
+        <button class="reason-card" data-reason="Your smile can make even an ordinary day feel beautiful."><span>01</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="You make me laugh in ways nobody else can."><span>02</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="Talking to you is one of my favourite parts of the day."><span>03</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="You make distance feel a little less difficult."><span>04</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="Your little habits are some of my favourite things."><span>05</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="You inspire me to become a better version of myself."><span>06</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="You make simple moments feel special."><span>07</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="I can be silly and completely myself with you."><span>08</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="You are my favourite notification and my happiest thought."><span>09</span><b>♡</b><small>Tap to reveal</small></button>
+        <button class="reason-card" data-reason="Because you're you, Bubu. And that's more than enough."><span>10</span><b>♡</b><small>Tap to reveal</small></button>
+      </div>
+      <p class="reason-reveal" id="reasonReveal" aria-live="polite">Every reason is yours, Bubu. ♡</p>
+    </section>
+
+    <!-- Interactive memory book -->
+    <section class="memory-section reveal" id="memoryBook">
+      <p class="section-kicker">TURN THE PAGES, KEEP THE MOMENTS</p>
+      <h2>Our memory <em>book</em></h2>
+      <p class="section-sub">A tiny album of moments I wish I could frame forever.</p>
+      <div class="memory-book">
+        <button class="memory-arrow" id="memoryPrev" aria-label="Previous memory">‹</button>
+        <div class="memory-page" id="memoryPage"><img id="memoryImage" src="images/jpg1.jpg" alt="Memory with Bubu"><p id="memoryCaption">A favourite moment ♡</p><small id="memoryCount">01 / 10</small></div>
+        <button class="memory-arrow" id="memoryNext" aria-label="Next memory">›</button>
+      </div>
+      <p class="memory-hint">Swipe left or right on the photo to turn pages.</p>
+    </section>
+
+    <!-- Secret gift reveal -->
+    <section class="gift-section reveal" id="secretGift">
+      <p class="section-kicker">ONE LAST LITTLE SURPRISE</p>
+      <h2>A gift, just for <em>you</em></h2>
+      <p class="section-sub">There is something waiting inside. Tap the box when you're ready.</p>
+      <button class="gift-box" id="giftBox" aria-label="Open your secret gift"><span class="gift-lid"></span><span class="gift-ribbon-v"></span><span class="gift-ribbon-h"></span><span class="gift-bow">♡</span></button>
+      <div class="gift-message" id="giftMessage" hidden><h3>My favourite gift is you. ♡</h3><p>No wrapping, no ribbon could ever make a gift more precious than having you in my life. Happy Birthday, Bubu. I love you.</p><span>— Harry</span></div>
+    </section>
+
+    <!-- Voice message recorder -->
+    <section class="voice-section reveal" id="voiceMessage">
+      <p class="section-kicker">A MESSAGE IN MY OWN VOICE</p>
+      <h2>Hear it from <em>Harry</em></h2>
+      <p class="section-sub">Add your own recorded birthday voice note as <strong>audio/harry-voice.mp3</strong>, then Bubu can play it here.</p>
+      <div class="voice-controls"><button class="primary-btn" id="voicePlay">Play Harry’s message ♫</button></div>
+      <p class="voice-status" id="voiceStatus" aria-live="polite">Your personal birthday message is waiting here. ♡</p>
+      <audio id="voicePlayback" src="audio/harry-voice.mp3" preload="none"></audio>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
       <div class="footer-heart">♥</div>

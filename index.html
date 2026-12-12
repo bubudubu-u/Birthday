@@ -3,72 +3,216 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#260f22">
+  <meta name="theme-color" content="#1a0a18">
   <title>For Bubu ♡ — A Birthday Surprise</title>
   <meta name="description" content="A little universe made with love, just for Bubu.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Password Gate -->
+  <div id="passwordGate" class="password-gate">
+    <div class="gate-card">
+      <div class="gate-heart">♡</div>
+      <h2>For someone special</h2>
+      <p>Enter the secret word to open your surprise</p>
+      <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="off" maxlength="20">
+      <button id="unlockBtn" class="primary-btn">Unlock <span>↗</span></button>
+      <p class="gate-hint">Hint: your nickname (lowercase)</p>
+      <p id="gateError" class="gate-error"></p>
+    </div>
+  </div>
+
   <div class="grain"></div>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <!-- Floating balloons -->
+  <div class="balloons" aria-hidden="true">
+    <span class="balloon b1">🎈</span>
+    <span class="balloon b2">🎈</span>
+    <span class="balloon b3">🎈</span>
+    <span class="balloon b4">🎈</span>
+    <span class="balloon b5">🎈</span>
+  </div>
+
   <header class="topbar">
     <a class="brand" href="#top">h <span>♡</span> b</a>
-    <button class="sound-toggle" id="soundToggle" aria-label="Toggle music"><span class="sound-icon">♫</span><span id="soundLabel">Sound off</span></button>
+    <div class="topbar-actions">
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle music">
+        <span class="sound-icon" id="soundIcon">♫</span>
+        <span id="soundLabel">Sound off</span>
+      </button>
+    </div>
   </header>
+
   <main id="top">
+    <!-- Hero -->
     <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE WORLD MADE FOR YOU <span class="eyebrow-line"></span></div>
-      <div class="hero-heart">♡</div><p class="pretitle">To my favourite person</p>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        A LITTLE WORLD MADE FOR YOU
+        <span class="eyebrow-line"></span>
+      </div>
+      <div class="hero-heart">♡</div>
+      <p class="pretitle">To my favourite person</p>
       <h1>Happy Birthday,<br><em>Bubu</em><span class="title-dot">.</span></h1>
       <p class="hero-copy">Some people make life beautiful just by being in it.<br>You're that person for me.</p>
       <button class="primary-btn" id="beginBtn">Open your surprise <span>↗</span></button>
       <div class="date-note">13 · 12 · 2026 <span>—</span> made with love by Harry</div>
       <div class="scroll-cue"><span></span> SCROLL TO FEEL THE LOVE</div>
     </section>
+
+    <!-- Countdown -->
     <section class="countdown-section reveal">
-      <p class="section-kicker">THE DAY WE CELEBRATE YOU</p><h2>Counting down to <em>your day</em></h2>
+      <p class="section-kicker">THE DAY WE CELEBRATE YOU</p>
+      <h2>Counting down to <em>your day</em></h2>
       <div class="countdown" id="countdown">
-        <div><strong id="days">--</strong><span>days</span></div><i>:</i><div><strong id="hours">--</strong><span>hours</span></div><i>:</i><div><strong id="minutes">--</strong><span>minutes</span></div><i>:</i><div><strong id="seconds">--</strong><span>seconds</span></div>
-      </div><p class="tiny-note" id="countdownNote">Every second brings us closer to your special day.</p>
+        <div><strong id="days">--</strong><span>days</span></div>
+        <i>:</i>
+        <div><strong id="hours">--</strong><span>hours</span></div>
+        <i>:</i>
+        <div><strong id="minutes">--</strong><span>minutes</span></div>
+        <i>:</i>
+        <div><strong id="seconds">--</strong><span>seconds</span></div>
+      </div>
+      <p class="tiny-note" id="countdownNote">Every second brings us closer to your special day.</p>
     </section>
+
+    <!-- Envelope Letter Section -->
     <section class="message-section reveal" id="letter">
-      <div class="letter-card">
-        <div class="letter-top"><span>✦ A NOTE FOR YOU</span><span>13 / 12 / 26</span></div><div class="letter-flower">❀</div>
-        <p class="handwritten">My dearest Bubu,</p><h2>If I could give you<br><em>one thing...</em></h2>
-        <p class="letter-copy">It would be the ability to see yourself through my eyes. Then you'd understand how special you are, how your smile can turn an ordinary day into something beautiful, and how lucky I feel to have you in my life.</p>
-        <p class="letter-copy">I hope this new year of your life brings you endless reasons to smile, dreams that come true, peaceful days, and all the happiness your heart can hold. Keep being your lovely, silly, wonderful self. Never forget that someone is always cheering for you, believing in you, and choosing you.</p>
-        <p class="letter-copy">Thank you for being my favourite notification, my comfort, and my happiest thought. Today is all about you — and you deserve every bit of magic in it.</p>
-        <p class="handwritten signoff">Always yours, <span>Harry ♡</span></p><div class="letter-seal">H <span>♥</span> B</div>
+      <p class="section-kicker">A LETTER JUST FOR YOU</p>
+      <h2>Open the <em>envelope</em></h2>
+      <p class="section-sub">Tap the envelope to read your birthday letter</p>
+
+      <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="envelope-seal">H ♥ B</div>
+            <div class="envelope-front-text">For Bubu ♡</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letter options / multiple letters -->
+      <div class="letter-options" id="letterOptions" hidden>
+        <button class="letter-tab active" data-letter="1">Letter 1</button>
+        <button class="letter-tab" data-letter="2">Letter 2</button>
+        <button class="letter-tab" data-letter="3">A Wish</button>
+      </div>
+
+      <div class="letter-card" id="letterCard" hidden>
+        <div class="letter-top">
+          <span>✦ A NOTE FOR YOU</span>
+          <span>13 / 12 / 26</span>
+        </div>
+        <div class="letter-flower">❀</div>
+
+        <div class="letter-content" id="letterContent">
+          <!-- filled by JS -->
+        </div>
+
+        <div class="letter-seal-bottom">H <span>♥</span> B</div>
       </div>
     </section>
+
+    <!-- Gallery -->
     <section class="gallery-section reveal">
-      <p class="section-kicker">LITTLE MOMENTS, BIG FEELINGS</p><h2>My favourite <em>memories</em></h2>
-      <p class="section-sub">A few frames I'd keep forever. Add your photos to make this gallery yours.</p>
+      <p class="section-kicker">LITTLE MOMENTS, BIG FEELINGS</p>
+      <h2>My favourite <em>memories</em></h2>
+      <p class="section-sub">A few frames I'd keep forever. Polaroid style, just like us.</p>
+
       <div class="photo-grid" id="photoGrid">
-        <figure class="photo-card photo-large"><img src="images/jpg1.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>one of my favourites ♡</figcaption></figure>
-        <figure class="photo-card"><img src="images/jpg2.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>that smile</figcaption></figure>
-        <figure class="photo-card"><img src="images/jpg3.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>our little world</figcaption></figure>
-        <figure class="photo-card"><img src="images/jpg4.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>pure happiness</figcaption></figure>
-        <figure class="photo-card photo-wide"><img src="images/jpg5.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>and a thousand more memories to make...</figcaption></figure>
-        <figure class="photo-card extra-photo"><img src="images/jpg6.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>♡</figcaption></figure>
-        <figure class="photo-card extra-photo"><img src="images/jpg7.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>♡</figcaption></figure>
-        <figure class="photo-card extra-photo"><img src="images/jpg8.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>♡</figcaption></figure>
-        <figure class="photo-card extra-photo"><img src="images/jpg9.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>♡</figcaption></figure>
-        <figure class="photo-card extra-photo"><img src="images/jpg10.jpg" alt="A memory with Bubu" onerror="this.parentElement.classList.add('photo-empty')"><figcaption>♡</figcaption></figure>
+        <figure class="photo-card photo-large polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg1.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>one of my favourites ♡</figcaption>
+        </figure>
+        <figure class="photo-card polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg2.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>that smile</figcaption>
+        </figure>
+        <figure class="photo-card polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg3.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>our little world</figcaption>
+        </figure>
+        <figure class="photo-card polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg4.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>pure happiness</figcaption>
+        </figure>
+        <figure class="photo-card photo-wide polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg5.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>and a thousand more memories to make...</figcaption>
+        </figure>
+        <figure class="photo-card extra-photo polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg6.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>♡</figcaption>
+        </figure>
+        <figure class="photo-card extra-photo polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg7.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>♡</figcaption>
+        </figure>
+        <figure class="photo-card extra-photo polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg8.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>♡</figcaption>
+        </figure>
+        <figure class="photo-card extra-photo polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg9.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>♡</figcaption>
+        </figure>
+        <figure class="photo-card extra-photo polaroid">
+          <div class="polaroid-inner">
+            <img src="images/jpg10.jpg" alt="A memory with Bubu" onerror="this.parentElement.parentElement.classList.add('photo-empty')">
+          </div>
+          <figcaption>♡</figcaption>
+        </figure>
       </div>
     </section>
+
+    <!-- Wish section -->
     <section class="wish-section reveal">
-      <div class="wish-orbit">✧</div><p class="section-kicker">MAKE A WISH, BIRTHDAY GIRL</p><h2>Close your eyes.<br><em>Wish big.</em></h2>
-      <p class="section-sub">May every little wish in your heart find its way to you.</p><button class="wish-btn" id="wishBtn">Make a wish <span>✦</span></button><p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
+      <div class="wish-orbit">✧</div>
+      <p class="section-kicker">MAKE A WISH, BIRTHDAY GIRL</p>
+      <h2>Close your eyes.<br><em>Wish big.</em></h2>
+      <p class="section-sub">May every little wish in your heart find its way to you.</p>
+      <button class="wish-btn" id="wishBtn">Make a wish <span>✦</span></button>
+      <p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
     </section>
+
+    <!-- Footer -->
     <footer class="footer">
-      <div class="footer-heart">♥</div><p class="footer-small">MADE WITH ALL MY LOVE</p><h2>For Bubu, <em>always.</em></h2><p class="footer-sign">— Harry</p><div class="footer-bottom">13.12.2026 <span>♡</span> A day as special as you</div>
+      <div class="footer-heart">♥</div>
+      <p class="footer-small">MADE WITH ALL MY LOVE</p>
+      <h2>For Bubu, <em>always.</em></h2>
+      <p class="footer-sign">— Harry</p>
+      <div class="footer-bottom">13.12.2026 <span>♡</span> A day as special as you</div>
     </footer>
   </main>
-  <audio id="bgMusic" src="audio/music.mp3" loop preload="none"></audio><div class="toast" id="toast" role="status"></div>
+
+  <audio id="bgMusic" src="audio/music.mp3" loop preload="auto"></audio>
+  <div class="toast" id="toast" role="status"></div>
+
   <script src="script.js"></script>
 </body>
 </html>

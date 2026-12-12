@@ -1,0 +1,1 @@
+Record your birthday message in your own voice, export it as MP3, name it harry-voice.mp3, and upload it into this audio folder. The website voice-message button will play this file for Bubu.

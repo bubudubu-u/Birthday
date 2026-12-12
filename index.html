@@ -120,6 +120,37 @@
       </div>
     </section>
 
+    <!-- Birthday cake experience -->
+    <section class="cake-section reveal" id="birthdayCake">
+      <p class="section-kicker">A LITTLE BIRTHDAY MAGIC</p>
+      <h2>Make a wish, <em>Bubu</em></h2>
+      <p class="section-sub">Eight little candles, one big wish. Watch them light up, then hold the button and blow them out.</p>
+
+      <div class="cake-stage" aria-label="A birthday cake with eight candles">
+        <div class="cake-glow"></div>
+        <div class="candles" id="candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-body"><span class="cake-script">Bubu ♡</span></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p class="cake-instruction" id="cakeInstruction" aria-live="polite">Your candles are getting ready…</p>
+      <button class="wish-btn cake-hold-btn" id="cakeWishBtn" type="button" disabled>
+        <span class="hold-progress"></span>
+        <span class="hold-label">Hold to make a wish</span>
+      </button>
+      <p class="cake-success" id="cakeSuccess" aria-live="polite" hidden>Wish granted ✨ Happy Birthday Bubu!</p>
+    </section>
+
     <!-- Gallery -->
     <section class="gallery-section reveal">
       <p class="section-kicker">LITTLE MOMENTS, BIG FEELINGS</p>
@@ -213,6 +244,6 @@
   <audio id="bgMusic" src="audio/music.mp3" loop preload="auto"></audio>
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js"></script>\n  <script src="cake.js"></script>
 </body>
 </html>
